@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#050814"/>
+
+<title>Abdullah Ammourah</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:#050814;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(1.02);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* CLOCK */
+.clock{
+  position:absolute;
+  top:6px;
+  right:10px;
+  font-size:10px;
+  color:rgba(255,255,255,0.75);
+  background:rgba(255,255,255,0.05);
+  padding:4px 8px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(8px);
+  z-index:10;
+}
+
+/* BACKGROUND */
+.stars{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+
+.stars::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 30% 70%, white, transparent),
+    radial-gradient(2px 2px at 60% 40%, white, transparent),
+    radial-gradient(1px 1px at 80% 10%, white, transparent),
+    radial-gradient(2px 2px at 90% 80%, white, transparent);
+  animation:moveStars 80s linear infinite;
+  opacity:0.5;
+}
+
+.stars::after{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:
+    radial-gradient(1px 1px at 15% 30%, white, transparent),
+    radial-gradient(1px 1px at 50% 60%, white, transparent),
+    radial-gradient(1px 1px at 70% 20%, white, transparent);
+  animation:moveStars 140s linear infinite;
+  opacity:0.25;
+}
+
+@keyframes moveStars{
+  from{transform:translateY(0);}
+  to{transform:translateY(-1000px);}
+}
+
+/* TOP UI */
+.secure{
+  position:absolute;
+  top:6px;
+  left:10px;
+  font-size:9px;
+  color:rgba(255,255,255,0.6);
+}
+
+.status-bar{
+  position:absolute;
+  top:28px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:10px;
+  color:#00ff9d;
+  background:rgba(0,255,157,0.08);
+  padding:4px 10px;
+  border-radius:20px;
+  border:1px solid rgba(0,255,157,0.2);
+  backdrop-filter:blur(8px);
+  z-index:5;
+}
+
+/* CARD */
+.app{
+  position:relative;
+  width:92%;
+  max-width:420px;
+  height:85vh;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(18px);
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  overflow:hidden;
+  box-shadow:0 0 25px rgba(0,150,255,0.15);
+}
+
+/* NAME */
+.name{
+  text-align:center;
+  font-size:28px;
+  font-weight:700;
+  color:white;
+}
+
+/* HINT */
+.hint{
+  text-align:center;
+  margin-top:10px;
+  font-size:14px;
+  color:rgba(255,255,255,0.85);
+}
+
+/* LIST */
+.list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:16px;
+  flex:1;
+  overflow-y:auto;
+  padding-bottom:40px;
+}
+
+/* BUTTONS */
+.btn{
+  height:80px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:8px;
+  font-size:22px;
+  color:white;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 10px 0 rgba(0,0,0,0.35),0 18px 25px rgba(0,0,0,0.25);
+  transition:0.2s ease;
+  position:relative;
+  overflow:hidden;
+
+  animation:pop 0.6s ease forwards;
+  opacity:0;
+}
+
+/* SHINE */
+.btn::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform:skewX(-20deg);
+  animation:shine 6s infinite;
+}
+
+@keyframes shine{
+  0%{left:-100%;}
+  100%{left:200%;}
+}
+
+@keyframes pop{
+  from{opacity:0; transform:translateY(10px) scale(0.95);}
+  to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+.btn:active{
+  transform:translateY(4px) scale(0.965);
+  filter:brightness(1.2);
+}
+
+/* COLORS */
+.whatsapp{background:linear-gradient(45deg,#25D366,#128C7E,#075E54);}
+.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);}
+.facebook{background:linear-gradient(45deg,#1877F2,#4267B2,#2d5be3);}
+.x{background:linear-gradient(45deg,#000,#333,#666);}
+.telegram{background:linear-gradient(45deg,#0088cc,#00a2ff,#005f99);}
+.snapchat{background:linear-gradient(45deg,#fffc00,#ffd000,#ffb300); color:black;}
+.email{background:linear-gradient(45deg,#ff6b6b,#ff8e53,#ff3d3d);}
+.threads{background:linear-gradient(45deg,#111,#444,#fff);}
+.call{background:linear-gradient(45deg,#00c6ff,#0072ff,#00aaff);}
+.share{background:linear-gradient(45deg,#4facfe,#00c6ff,#0072ff);}
+
+/* FOOTER */
+.signature{
+  position:absolute;
+  bottom:10px;
+  right:12px;
+  font-size:9px;
+  opacity:0.4;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CLOCK -->
+<div class="clock" id="clock">--:-- --</div>
+
+<!-- TOP UI -->
+<div class="secure">Secure Connection</div>
+<div class="status-bar">● LIVE SERVER</div>
+
+<!-- BACKGROUND -->
+<div class="stars"></div>
+
+<!-- CARD -->
+<div class="app">
+
+<div class="name">Abdullah Ammourah</div>
+
+<div class="hint">You're probably here to contact me....</div>
+
+<div class="list">
+
+<a class="btn share"
+href="javascript:navigator.share ? navigator.share({title:'Abdullah Ammourah', text:'Contact me', url:window.location.href}) : alert('Sharing not supported');">
+<i class="fa-solid fa-share-nodes"></i>
+</a>
+
+<a class="btn whatsapp" href="https://wa.me/963948322777">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<a class="btn call" href="tel:+963948322777">
+<i class="fa-solid fa-phone"></i>
+</a>
+
+<a class="btn instagram" href="https://instagram.com/abdullahammourah">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a class="btn snapchat" href="https://www.snapchat.com/add/abdullahamourah?share_id=2OzVU6Uc3OM&locale=en-US">
+<i class="fa-brands fa-snapchat"></i>
+</a>
+
+<a class="btn email" href="mailto:bmwrt7605@gmail.com">
+<i class="fa-solid fa-envelope"></i>
+</a>
+
+<a class="btn x" href="https://x.com/abdullahamourah">
+<i class="fa-brands fa-x-twitter"></i>
+</a>
+
+<a class="btn facebook" href="https://www.facebook.com/share/1G5WAqXoRp/">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a class="btn telegram" href="https://t.me/AbdullahAmmourah">
+<i class="fa-brands fa-telegram"></i>
+</a>
+
+<a class="btn threads" href="https://www.threads.com/@abdullahammourah">
+<i class="fa-brands fa-threads"></i>
+</a>
+
+</div>
+</div>
+
+<div class="signature">Made by Abdullah</div>
+
+<!-- CLOCK SCRIPT -->
+<script>
+function updateClock(){
+  const now = new Date();
+  let h = now.getHours();
+  let m = now.getMinutes();
+
+  const ampm = h >= 12 ? "PM" : "AM";
+  h = h % 12;
+  h = h ? h : 12;
+
+  m = m < 10 ? "0" + m : m;
+
+  document.getElementById("clock").innerText = `${h}:${m} ${ampm}`;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
